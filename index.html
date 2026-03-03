@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Epic Canvas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400;1,9..40,500;1,9..40,600;1,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="/epic-canvas/assets/index-D4o6t5A0.js"></script>
+  <link rel="stylesheet" crossorigin href="/epic-canvas/assets/index-FRHEJ5Yy.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- LEFT TOOLBAR -->
+  <nav class="toolbar">
+    <div class="logo">iD</div>
+
+    <!-- Select -->
+    <button class="tool-btn active" data-tool="select" data-tooltip="Select (V)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/>
+        <path d="M13 13l6 6"/>
+      </svg>
+    </button>
+
+    <!-- Pen -->
+    <button class="tool-btn" data-tool="pen" data-tooltip="Pen (P)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+        <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+        <path d="M2 2l7.586 7.586"/>
+        <circle cx="11" cy="11" r="2"/>
+      </svg>
+    </button>
+
+    <!-- Line -->
+    <button class="tool-btn" data-tool="line" data-tooltip="Line (L)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="5" y1="19" x2="19" y2="5"/>
+      </svg>
+    </button>
+
+    <div class="toolbar-divider"></div>
+
+    <!-- Node (diagram) -->
+    <button class="tool-btn" data-tool="flowchart" data-tooltip="Node (R)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="6" width="18" height="12" rx="2"/>
+      </svg>
+    </button>
+
+    <!-- Text -->
+    <button class="tool-btn" data-tool="text" data-tooltip="Text (T)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="4 7 4 4 20 4 20 7"/>
+        <line x1="9.5" y1="20" x2="14.5" y2="20"/>
+        <line x1="12" y1="4" x2="12" y2="20"/>
+      </svg>
+    </button>
+
+    <!-- Connector -->
+    <button class="tool-btn" data-tool="connector" data-tooltip="Connector (C)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="5" cy="12" r="3"/>
+        <circle cx="19" cy="12" r="3"/>
+        <line x1="8" y1="12" x2="16" y2="12"/>
+        <polyline points="14 8 16 12 14 16"/>
+      </svg>
+    </button>
+
+    <div class="toolbar-divider"></div>
+
+    <!-- Stamp -->
+    <button class="tool-btn" data-tool="stamp" data-tooltip="Stamp (S)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+      </svg>
+    </button>
+
+    <!-- Bucket -->
+    <button class="tool-btn" data-tool="bucket" data-tooltip="Fill (G)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2.5 2.5l9 9"/>
+        <path d="M12 15l-3.5 3.5a2.12 2.12 0 01-3 0 2.12 2.12 0 010-3L12 9l6.5 6.5a2.12 2.12 0 010 3 2.12 2.12 0 01-3 0L12 15z"/>
+        <path d="M19 17c.5 1.5 1.5 2 1.5 3.5a2 2 0 01-4 0c0-1.5 1-2 1.5-3.5"/>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- CANVAS -->
+  <div class="canvas-wrap">
+    <canvas id="canvas"></canvas>
+    <input type="text" id="text-editor" style="display:none; position:absolute; background:rgba(255,255,255,0.95); border:2px solid var(--accent); border-radius:4px; padding:4px 8px; font-family:'DM Sans',sans-serif; color:#000; outline:none; z-index:50; min-width:60px;">
+
+    <div id="context-menu" class="context-menu">
+      <button data-action="cut">Cut</button>
+      <button data-action="copy">Copy</button>
+      <button data-action="paste">Paste</button>
+      <button data-action="duplicate">Duplicate</button>
+      <hr>
+      <button data-action="bring-front">Bring to Front</button>
+      <button data-action="send-back">Send to Back</button>
+      <hr>
+      <button data-action="copy-size">Copy Size</button>
+      <button data-action="paste-size">Paste Size</button>
+      <hr>
+      <button data-action="delete">Delete</button>
+    </div>
+
+    <div id="scene-context-menu" class="context-menu">
+      <button data-action="update-scene">Update</button>
+      <button data-action="rename-scene">Rename</button>
+      <button data-action="delete-scene">Delete</button>
+    </div>
+
+    <div class="scenes-bar draggable-bar" id="scenes-bar">
+      <button id="btn-prev-scene" title="Previous scene ([ or PgUp)">&#8249;</button>
+      <div class="scenes-list" id="scenes-list"></div>
+      <button id="btn-next-scene" title="Next scene (] or PgDn)">&#8250;</button>
+      <button id="btn-save-scene" title="Save current view as scene">+</button>
+    </div>
+
+    <div class="status-bar draggable-bar">
+      <button id="btn-undo" title="Undo (Ctrl+Z)">&#8617;</button>
+      <button id="btn-redo" title="Redo (Ctrl+Y)">&#8618;</button>
+      <button id="btn-save-file" title="Save Project (Ctrl+S)">Save</button>
+      <button id="btn-load-file" title="Load Project (Ctrl+O)">Load</button>
+      <button id="btn-reset">Reset View</button>
+      <span id="zoom-display">Zoom: 1.00x</span>
+      <button id="btn-clear">Clear All</button>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <aside class="panel">
+
+    <!-- Brush Type -->
+    <div class="panel-section" id="brush-section">
+      <div class="panel-label">Brush</div>
+      <div class="brush-row">
+        <button class="brush-btn active" data-brush="pen">Pen</button>
+        <button class="brush-btn" data-brush="brush">Brush</button>
+        <button class="brush-btn" data-brush="spray">Spray</button>
+      </div>
+    </div>
+
+    <!-- Color -->
+    <div class="panel-section">
+      <div class="panel-label">Color</div>
+      <div class="color-grid">
+        <button class="color-btn active" data-color="#000000" style="background:#000000"></button>
+        <button class="color-btn" data-color="#ef4444" style="background:#ef4444"></button>
+        <button class="color-btn" data-color="#3b82f6" style="background:#3b82f6"></button>
+        <button class="color-btn" data-color="#22c55e" style="background:#22c55e"></button>
+        <button class="color-btn" data-color="#f97316" style="background:#f97316"></button>
+        <button class="color-btn" data-color="#a855f7" style="background:#a855f7"></button>
+        <button class="color-btn" data-color="#92400e" style="background:#92400e"></button>
+        <button class="color-btn" data-color="#ffffff" style="background:#ffffff"></button>
+      </div>
+      <div class="color-picker-row">
+        <input type="color" id="color-picker" value="#000000">
+        <span style="font-size:11px;color:var(--text-dim)">Custom</span>
+      </div>
+    </div>
+
+    <!-- Stroke -->
+    <div class="panel-section">
+      <div class="panel-label">Stroke</div>
+      <div class="slider-row">
+        <label>Width</label>
+        <input type="range" id="stroke-width" min="1" max="50" value="2">
+        <span class="val" id="width-value">2</span>
+      </div>
+      <div class="slider-row">
+        <label>Opacity</label>
+        <input type="range" id="opacity-slider" min="0" max="1" step="0.01" value="1">
+        <span class="val" id="opacity-value">100</span>
+      </div>
+    </div>
+
+    <!-- Fill -->
+    <div class="panel-section">
+      <div class="toggle-row">
+        <input type="checkbox" id="fill-toggle" class="toggle">
+        <label for="fill-toggle">Enable Fill</label>
+      </div>
+      <div id="fill-section">
+        <div class="slider-row">
+          <label>Color</label>
+          <input type="color" id="fill-color-picker" value="#000000">
+        </div>
+        <div class="slider-row">
+          <label>Opacity</label>
+          <input type="range" id="fill-opacity-slider" min="0" max="1" step="0.01" value="1">
+          <span class="val" id="fill-opacity-value">100</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Circle Crop (images) -->
+    <div id="image-section">
+      <div class="panel-section">
+        <div class="toggle-row">
+          <input type="checkbox" id="circle-crop-toggle" class="toggle">
+          <label for="circle-crop-toggle">Circle Crop</label>
+        </div>
+        <div id="crop-offset-section">
+          <div class="slider-row">
+            <label>Zoom</label>
+            <input type="range" id="crop-zoom" min="1" max="5" step="0.05" value="1">
+            <span class="val" id="crop-zoom-value">1.0</span>
+          </div>
+          <div class="slider-row">
+            <label>X</label>
+            <input type="range" id="crop-offset-x" min="-1" max="1" step="0.01" value="0">
+            <span class="val" id="crop-offset-x-value">0</span>
+          </div>
+          <div class="slider-row">
+            <label>Y</label>
+            <input type="range" id="crop-offset-y" min="-1" max="1" step="0.01" value="0">
+            <span class="val" id="crop-offset-y-value">0</span>
+          </div>
+          <button id="crop-offset-reset" style="width:100%;margin-top:4px;padding:3px 0;font-size:11px;cursor:pointer;background:var(--bg-2);color:var(--fg);border:1px solid var(--border);border-radius:4px">Reset</button>
+        </div>
+      </div>
+      <div class="panel-section">
+        <div class="panel-label">Caption Position</div>
+        <div class="brush-row">
+          <button class="caption-pos-btn brush-btn" data-caption-pos="top">Top</button>
+          <button class="caption-pos-btn brush-btn active" data-caption-pos="bottom">Bottom</button>
+          <button class="caption-pos-btn brush-btn" data-caption-pos="left">Left</button>
+          <button class="caption-pos-btn brush-btn" data-caption-pos="right">Right</button>
+        </div>
+        <div class="toggle-row" style="margin-top:6px">
+          <input type="checkbox" id="caption-bg-toggle" class="toggle">
+          <label for="caption-bg-toggle">Caption BG</label>
+          <input type="color" id="caption-bg-color" value="#ffffff" style="margin-left:auto;width:28px;height:22px;border:1px solid var(--border);border-radius:4px;cursor:pointer">
+        </div>
+      </div>
+    </div>
+
+    <!-- Text Style -->
+    <div id="text-style-section">
+      <div style="padding:10px 14px">
+        <div class="panel-label">Text Style</div>
+        <div class="brush-row">
+          <button class="text-style-btn" data-style="bold">B</button>
+          <button class="text-style-btn" data-style="italic">I</button>
+        </div>
+        <div class="slider-row" style="margin-top:8px">
+          <label>Size</label>
+          <input type="range" id="font-size-slider" min="8" max="120" value="16">
+          <span class="val" id="font-size-value">16</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flowchart Node Type -->
+    <div id="flowchart-section">
+      <div style="padding:14px 14px 10px">
+        <div class="panel-label">Node Type</div>
+        <div class="brush-row">
+          <button class="flowchart-type-btn brush-btn active" data-flowchart-type="process">Rect</button>
+          <button class="flowchart-type-btn brush-btn" data-flowchart-type="terminal">Rounded</button>
+          <button class="flowchart-type-btn brush-btn" data-flowchart-type="decision">Diamond</button>
+        </div>
+        <div class="slider-row" id="corner-radius-row">
+          <label style="min-width:62px">Roundness</label>
+          <input type="range" id="corner-radius" min="0" max="20" value="0">
+          <span class="val" id="corner-radius-value">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Connector Edge Style -->
+    <div id="connector-section">
+      <div style="padding:14px 14px 10px">
+        <div class="panel-label">Edge Style</div>
+        <div class="brush-row">
+          <button class="edge-style-btn brush-btn active" data-edge-style="orthogonal">Ortho</button>
+          <button class="edge-style-btn brush-btn" data-edge-style="rounded">Rounded</button>
+          <button class="edge-style-btn brush-btn" data-edge-style="bezier">Curve</button>
+        </div>
+        <div class="slider-row" style="margin-top:8px">
+          <label>Width</label>
+          <input type="range" id="connector-width-slider" min="0.5" max="20" step="0.5" value="2">
+          <span class="val" id="connector-width-value">2</span>
+        </div>
+        <div class="panel-label" style="margin-top:8px">Start</div>
+        <div class="brush-row">
+          <button class="arrow-start-btn brush-btn active" data-arrow="none">None</button>
+          <button class="arrow-start-btn brush-btn" data-arrow="arrow">▶</button>
+          <button class="arrow-start-btn brush-btn" data-arrow="open-arrow">▷</button>
+          <button class="arrow-start-btn brush-btn" data-arrow="diamond">◆</button>
+          <button class="arrow-start-btn brush-btn" data-arrow="circle">●</button>
+        </div>
+        <div class="panel-label" style="margin-top:6px">End</div>
+        <div class="brush-row">
+          <button class="arrow-end-btn brush-btn active" data-arrow="arrow">▶</button>
+          <button class="arrow-end-btn brush-btn" data-arrow="none">None</button>
+          <button class="arrow-end-btn brush-btn" data-arrow="open-arrow">▷</button>
+          <button class="arrow-end-btn brush-btn" data-arrow="diamond">◆</button>
+          <button class="arrow-end-btn brush-btn" data-arrow="circle">●</button>
+        </div>
+        <div class="slider-row" style="margin-top:8px">
+          <label>Arrow Size</label>
+          <input type="range" id="arrow-size-slider" min="0.5" max="5" step="0.25" value="1">
+          <span class="val" id="arrow-size-value">1</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shapes -->
+    <div id="shapes-section">
+      <div style="padding:14px 14px 10px">
+        <div class="panel-label">Shapes</div>
+        <input type="text" id="shape-search" placeholder="Search shapes...">
+        <div id="shape-grid"></div>
+      </div>
+    </div>
+
+  </aside>
+</div>
+
+</body>
+</html>
